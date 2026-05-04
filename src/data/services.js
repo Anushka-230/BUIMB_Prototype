@@ -70,36 +70,42 @@ export const expertiseCards = [
     title: "SEO Strategy",
     color: "from-blue-700 to-blue-900",
     bg: "bg-blue-800",
+    image: "SEO Strategy.jpg",
   },
   {
     label: "Paid Advertising",
     title: "PPC Campaigns",
     color: "from-purple-700 to-purple-900",
     bg: "bg-purple-800",
+    image: "PPC Camaigns.jpg",
   },
   {
     label: "Engagement & Authority",
     title: "Content Marketing",
     color: "from-green-700 to-green-900",
     bg: "bg-green-800",
+    image: "Marketing Strategy.jpg",
   },
   {
     label: "Community Building",
     title: "Social Media",
     color: "from-pink-800 to-rose-900",
     bg: "bg-pink-800",
+    image: "Social Media.jpg",
   },
   {
     label: "Nurture & Convert",
     title: "Email Marketing",
     color: "from-amber-800 to-amber-950",
     bg: "bg-amber-800",
+    image: "email marketing.jpg",
   },
   {
     label: "Data-Driven Insights",
     title: "Analytics",
     color: "from-indigo-700 to-indigo-900",
     bg: "bg-indigo-800",
+    image: "analytics.jpg",
   },
 ];
 

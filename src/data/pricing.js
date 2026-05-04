@@ -1,7 +1,7 @@
 export const pricingPlans = [
   {
-    name: "Starter",
-    price: "$2,500",
+    name: "Starter Builder",
+    price: "$299",
     period: "/month",
     description:
       "Perfect for small businesses getting started with digital marketing",
@@ -16,8 +16,8 @@ export const pricingPlans = [
     highlighted: false,
   },
   {
-    name: "Growth",
-    price: "$5,000",
+    name: "Growth Accelerator",
+    price: "$399",
     period: "/month",
     description:
       "Ideal for growing companies ready to scale their marketing efforts",
@@ -36,8 +36,8 @@ export const pricingPlans = [
     highlighted: true,
   },
   {
-    name: "Scale",
-    price: "Custom",
+    name: "Scale Dominator",
+    price: "999",
     period: "",
     description:
       "Enterprise-grade solutions for businesses with ambitious growth goals",

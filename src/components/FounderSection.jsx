@@ -42,7 +42,7 @@ const FounderSection = () => {
             {/* Founder */}
             <div className="mb-8">
               <p className="text-lg font-bold text-brand-dark">
-                Sarah Mitchell
+                Dr. Akshat Singh Bisht
               </p>
               <p className="text-sm text-gray-500">
                 Founder & CEO, BUIMB Digital

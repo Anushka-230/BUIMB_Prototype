@@ -1,5 +1,17 @@
 import { expertiseCards } from "../data/services";
 
+// Dynamically import all images from assets folder
+const imageModules = import.meta.glob("../assets/*.{jpg,jpeg,png}", {
+  eager: true,
+});
+
+// Build a lookup: filename -> resolved URL
+const imageMap = {};
+for (const path in imageModules) {
+  const filename = path.split("/").pop();
+  imageMap[filename] = imageModules[path].default;
+}
+
 const Expertise = () => {
   return (
     <section className="py-16 md:py-24 bg-surface">
@@ -19,13 +31,27 @@ const Expertise = () => {
           {expertiseCards.map((card, i) => (
             <div
               key={i}
-              className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${card.color} p-8 min-h-[220px] flex flex-col justify-end hover:scale-[1.02] hover:shadow-2xl transition-all duration-300 cursor-pointer`}
+              className="group relative overflow-hidden rounded-2xl min-h-[260px] flex flex-col justify-end hover:scale-[1.02] hover:shadow-2xl transition-all duration-300 cursor-pointer"
             >
-              {/* Decorative gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {/* Background Image */}
+              {card.image && imageMap[card.image] ? (
+                <img
+                  src={imageMap[card.image]}
+                  alt={card.title}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+              ) : (
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${card.color}`}
+                />
+              )}
 
-              <div className="relative z-10">
-                <p className="text-white/70 text-sm font-medium mb-2">
+              {/* Gradient overlay for text readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10 group-hover:from-black/80 transition-all duration-300" />
+
+              {/* Content */}
+              <div className="relative z-10 p-8">
+                <p className="text-white/70 text-sm font-medium mb-2 group-hover:text-white/90 transition-colors">
                   {card.label}
                 </p>
                 <h3 className="text-2xl font-bold text-white">
