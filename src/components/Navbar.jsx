@@ -109,18 +109,18 @@ const Navbar = () => {
                 
                 {/* MAIN LINK */}
                 {link.children ? (
-  <span
-    className={`relative cursor-pointer text-sm font-medium transition flex items-center gap-1 ${
-      isActive(link.href)
-        ? "text-brand-dark after:w-full"
-        : "text-gray-600 hover:text-brand-dark"
-    } after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full`}
-  >
-    {link.label}
-    <ChevronDown size={14} className="transition-transform duration-200 group-hover:rotate-180" />
-  </span>
-) : (
-                  <Link
+                      <span
+                        className={`relative cursor-pointer text-sm font-medium transition flex items-center gap-1 ${
+                          isActive(link.href)
+                            ? "text-brand-dark after:w-full"
+                            : "text-gray-600 hover:text-brand-dark"
+                        } after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full`}
+                      >
+                        {link.label}
+                        <ChevronDown size={14} className="transition-transform duration-200 group-hover:rotate-180" />
+                      </span>
+                    ) : (
+                    <Link
                     to={link.href}
                     onClick={() => handleNavClick(link.href)}
                     className={`relative text-sm font-medium transition ${
@@ -135,47 +135,47 @@ const Navbar = () => {
 
                 {/* DROPDOWN */}
                 {link.children && (
-  <div className="absolute left-0 top-[calc(100%+6px)] w-64 bg-white shadow-lg rounded-lg p-2 opacity-0 invisible group-hover:visible group-hover:opacity-100 transition duration-200 z-50">
-    
-    {link.children.map((item, idx) => (
-      <div key={idx} className="relative group/item">
+                <div className="absolute left-0 top-[calc(100%+6px)] w-64 bg-white shadow-lg rounded-lg p-2 opacity-0 invisible group-hover:visible group-hover:opacity-100 transition duration-200 z-50">
+                  
+                  {link.children.map((item, idx) => (
+                    <div key={idx} className="relative group/item">
 
-        {/* SIMPLE LINK (All Services) */}
-        {!item.children ? (
-          <Link
-            to={item.href}
-            className="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100 rounded"
-          >
-            {item.label}
-          </Link>
-        ) : (
-          <>
-            {/* CATEGORY */}
-            <div className="px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100 rounded cursor-pointer">
-              {item.label}
-            </div>
+                      {/* SIMPLE LINK (All Services) */}
+                      {!item.children ? (
+                        <Link
+                          to={item.href}
+                          className="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100 rounded"
+                        >
+                          {item.label}
+                        </Link>
+                      ) : (
+                        <>
+                          {/* CATEGORY */}
+                          <div className="px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100 rounded cursor-pointer">
+                            {item.label}
+                          </div>
 
-            {/* SUBMENU */}
-            <div className="absolute left-full top-0 w-56 bg-white shadow-lg rounded-lg p-2 opacity-0 invisible group-hover/item:visible group-hover/item:opacity-100 transition duration-200">
-              
-              {item.children.map((sub, i) => (
-                <Link
-                  key={i}
-                  to={sub.href}
-                  className="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded"
-                >
-                  {sub.label}
-                </Link>
-              ))}
+                          {/* SUBMENU */}
+                          <div className="absolute left-full top-0 w-56 bg-white shadow-lg rounded-lg p-2 opacity-0 invisible group-hover/item:visible group-hover/item:opacity-100 transition duration-200">
+                            
+                            {item.children.map((sub, i) => (
+                              <Link
+                                key={i}
+                                to={sub.href}
+                                className="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded"
+                              >
+                                {sub.label}
+                              </Link>
+                            ))}
 
-            </div>
-          </>
-        )}
-      </div>
-    ))}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  ))}
 
-  </div>
-)}
+                </div>
+              )}
               </div>
             ))}
 
