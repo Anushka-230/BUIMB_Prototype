@@ -1,9 +1,51 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/#services" },
+  {
+    label: "Our Services",
+    href: "/#services",
+    children: [
+      { label: "All Services", href: "/services" },
+      {
+        label: "Design & Development",
+        children: [
+          { label: "App Development Service", href: "/services/web" },
+          { label: "UI/UX Design Service", href: "/services/ui-ux" },
+          { label: "Website Development Service", href: "/services/ui-ux" },
+        ],
+      },
+      {
+        label: "Social Media Services",
+        children: [
+          { label: "Social Media Marketing Service", href: "/services/content" },
+          { label: "Social Media Management Service", href: "/services/content" },
+        ],
+      },
+      {
+        label: "Ecommerce Services",
+        children: [
+          { label: "Shopify", href: "/services/shopify" },
+          { label: "WooCommerce", href: "/services/woo" },
+        ],
+      },
+      {
+        label: "SEO & PPC Services",
+        children: [
+          { label: "SEO", href: "/services/seo" },
+          { label: "Google Ads", href: "/services/ads" },
+        ],
+      },
+      {
+        label: "Other Services",
+        children: [
+          { label: "Consulting", href: "/services/consulting" },
+        ],
+      },
+    ],
+  },
   { label: "Pricing", href: "/#pricing" },
   { label: "Case Studies", href: "/#case-studies" },
   { label: "About", href: "/about" },
@@ -21,27 +63,16 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => (document.body.style.overflow = "");
   }, [mobileOpen]);
 
-  // Handle hash-based navigation for anchor links
   const handleNavClick = (href) => {
     setMobileOpen(false);
-    if (href.startsWith("/#")) {
-      if (location.pathname === "/") {
-        const el = document.querySelector(href.replace("/", ""));
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }
-      // If on another page, React Router Link will navigate to / and the hash will handle scrolling
+    if (href.startsWith("/#") && location.pathname === "/") {
+      const el = document.querySelector(href.replace("/", ""));
+      if (el) el.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -53,7 +84,6 @@ const Navbar = () => {
 
   return (
     <nav
-      id="navbar"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-white/90 backdrop-blur-xl shadow-lg shadow-black/5"
@@ -63,49 +93,95 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-0.5 group">
-            <span className="text-xl md:text-2xl font-extrabold text-brand-red transition-colors group-hover:text-brand-red-dark">
+          <Link to="/" className="flex items-center gap-0.5">
+            <span className="text-xl font-extrabold text-brand-red">
               BUIMB
             </span>
-            <span className="text-xl md:text-2xl font-bold text-brand-dark">
-              {" "}
+            <span className="text-xl font-bold text-brand-dark">
               Digital
             </span>
           </Link>
 
-          {/* Desktop Links */}
+          {/* Desktop */}
           <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) =>
-              link.href.startsWith("/#") ? (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  onClick={() => handleNavClick(link.href)}
-                  className={`text-sm font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-brand-red after:transition-all hover:after:w-full ${
+            {navLinks.map((link) => (
+              <div key={link.label} className="relative group">
+                
+                {/* MAIN LINK */}
+                {link.children ? (
+  <span
+    className={`relative cursor-pointer text-sm font-medium transition flex items-center gap-1 ${
+      isActive(link.href)
+        ? "text-brand-dark after:w-full"
+        : "text-gray-600 hover:text-brand-dark"
+    } after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full`}
+  >
+    {link.label}
+    <ChevronDown size={14} className="transition-transform duration-200 group-hover:rotate-180" />
+  </span>
+) : (
+                  <Link
+                    to={link.href}
+                    onClick={() => handleNavClick(link.href)}
+                    className={`relative text-sm font-medium transition ${
                     isActive(link.href)
-                      ? "text-brand-dark after:w-full"
+                      ? "text-brand-dark font-bold"
                       : "text-gray-600 hover:text-brand-dark"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ) : (
+                  } after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full`}
+                  >
+                    {link.label}
+                  </Link>
+                )}
+
+                {/* DROPDOWN */}
+                {link.children && (
+  <div className="absolute left-0 top-[calc(100%+6px)] w-64 bg-white shadow-lg rounded-lg p-2 opacity-0 invisible group-hover:visible group-hover:opacity-100 transition duration-200 z-50">
+    
+    {link.children.map((item, idx) => (
+      <div key={idx} className="relative group/item">
+
+        {/* SIMPLE LINK (All Services) */}
+        {!item.children ? (
+          <Link
+            to={item.href}
+            className="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100 rounded"
+          >
+            {item.label}
+          </Link>
+        ) : (
+          <>
+            {/* CATEGORY */}
+            <div className="px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100 rounded cursor-pointer">
+              {item.label}
+            </div>
+
+            {/* SUBMENU */}
+            <div className="absolute left-full top-0 w-56 bg-white shadow-lg rounded-lg p-2 opacity-0 invisible group-hover/item:visible group-hover/item:opacity-100 transition duration-200">
+              
+              {item.children.map((sub, i) => (
                 <Link
-                  key={link.label}
-                  to={link.href}
-                  className={`text-sm font-medium transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-brand-red after:transition-all hover:after:w-full ${
-                    isActive(link.href)
-                      ? "text-brand-dark font-bold after:w-full"
-                      : "text-gray-600 hover:text-brand-dark"
-                  }`}
+                  key={i}
+                  to={sub.href}
+                  className="block px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded"
                 >
-                  {link.label}
+                  {sub.label}
                 </Link>
-              )
-            )}
+              ))}
+
+            </div>
+          </>
+        )}
+      </div>
+    ))}
+
+  </div>
+)}
+              </div>
+            ))}
+
             <Link
               to="/#contact"
-              className="inline-flex items-center px-6 py-2.5 bg-brand-red text-white text-sm font-semibold rounded-lg hover:bg-brand-red-dark hover:scale-105 hover:shadow-lg hover:shadow-red-500/25 transition-all duration-300"
+              className="px-6 py-2.5 bg-brand-red text-white text-sm font-semibold rounded-lg hover:bg-brand-red-dark transition"
             >
               Get In Touch
             </Link>
@@ -113,60 +189,29 @@ const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
-            id="mobile-menu-toggle"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-gray-100 transition-colors"
-            aria-label="Toggle menu"
+            className="lg:hidden p-2"
           >
-            <span
-              className={`block w-6 h-0.5 bg-brand-dark transition-all duration-300 ${
-                mobileOpen ? "rotate-45 translate-y-2" : ""
-              }`}
-            />
-            <span
-              className={`block w-6 h-0.5 bg-brand-dark transition-all duration-300 ${
-                mobileOpen ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`block w-6 h-0.5 bg-brand-dark transition-all duration-300 ${
-                mobileOpen ? "-rotate-45 -translate-y-2" : ""
-              }`}
-            />
+            ☰
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      <div
-        className={`lg:hidden fixed inset-0 top-16 bg-white z-40 transition-all duration-300 ${
-          mobileOpen
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 -translate-y-4 pointer-events-none"
-        }`}
-      >
-        <div className="flex flex-col px-6 py-8 gap-1">
+      {mobileOpen && (
+        <div className="lg:hidden bg-white p-6 space-y-3">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               to={link.href}
               onClick={() => handleNavClick(link.href)}
-              className={`text-lg font-medium hover:text-brand-red hover:bg-red-50 px-4 py-3 rounded-xl transition-all ${
-                isActive(link.href) ? "text-brand-red bg-red-50" : "text-gray-700"
-              }`}
+              className="block text-gray-700 py-2"
             >
               {link.label}
             </Link>
           ))}
-          <Link
-            to="/#contact"
-            onClick={() => setMobileOpen(false)}
-            className="mt-4 inline-flex items-center justify-center px-6 py-3 bg-brand-red text-white text-base font-semibold rounded-xl hover:bg-brand-red-dark transition-all"
-          >
-            Get In Touch
-          </Link>
         </div>
-      </div>
+      )}
     </nav>
   );
 };
