@@ -7,18 +7,21 @@ export const serviceCategories = [
         title: "SEO Optimization",
         description:
           "Rank higher on search engines with data-driven SEO strategies that drive organic traffic.",
+        image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80&auto=format",
       },
       {
         icon: "ppc",
         title: "PPC Campaigns",
         description:
           "Maximize ROI with targeted paid advertising across Google, Facebook, and LinkedIn.",
+        image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80&auto=format",
       },
       {
         icon: "aeo",
         title: "AEO Strategy",
         description:
           "Optimize for AI-powered search engines and voice assistants to capture emerging traffic.",
+        image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80&auto=format",
       },
     ],
   },
@@ -30,12 +33,14 @@ export const serviceCategories = [
         title: "Conversion Rate Optimization",
         description:
           "Turn more visitors into customers with scientifically-tested UX improvements.",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80&auto=format",
       },
       {
         icon: "ux",
         title: "UX Design",
         description:
           "Create seamless user experiences that guide visitors toward conversion.",
+        image: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=800&q=80&auto=format",
       },
     ],
   },
@@ -47,18 +52,21 @@ export const serviceCategories = [
         title: "Marketing Automation",
         description:
           "Scale your marketing efforts with AI-powered automation and personalization.",
+        image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80&auto=format",
       },
       {
         icon: "analytics",
         title: "Analytics & Insights",
         description:
           "Make data-driven decisions with comprehensive analytics and reporting.",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80&auto=format",
       },
       {
         icon: "growth",
         title: "Growth Strategy",
         description:
           "Develop scalable growth strategies tailored to your business objectives.",
+        image: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800&q=80&auto=format",
       },
     ],
   },

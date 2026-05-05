@@ -31,7 +31,7 @@ const FounderSection = () => {
                 worldwide.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                Our founder, Sarah Mitchell, saw a gap in the market for
+                Our founder, Dr. Akshat Singh Bisht, saw a gap in the market for
                 transparent, results-driven marketing that prioritizes long-term
                 growth over short-term gains. Today, we continue to push
                 boundaries and set new standards in the digital marketing

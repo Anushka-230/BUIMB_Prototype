@@ -76,17 +76,30 @@ const Services = () => {
               {cat.services.map((service) => (
                 <div
                   key={service.title}
-                  className="group bg-white rounded-2xl border border-gray-100 p-8 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300"
+                  className="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-xl hover:shadow-black/8 hover:-translate-y-1.5 transition-all duration-300"
                 >
-                  <div className="w-14 h-14 bg-brand-red-light rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                    {iconMap[service.icon]}
+                  {/* Image Banner */}
+                  <div className="relative h-44 overflow-hidden">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                    <div className="absolute top-4 left-4 w-11 h-11 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      {iconMap[service.icon]}
+                    </div>
                   </div>
-                  <h4 className="text-xl font-bold text-brand-dark mb-3">
-                    {service.title}
-                  </h4>
-                  <p className="text-gray-500 leading-relaxed">
-                    {service.description}
-                  </p>
+                  {/* Content */}
+                  <div className="p-6">
+                    <h4 className="text-lg font-bold text-brand-dark mb-2 group-hover:text-brand-red transition-colors duration-300">
+                      {service.title}
+                    </h4>
+                    <p className="text-gray-500 text-sm leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>

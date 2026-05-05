@@ -3,6 +3,10 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Services from "./pages/Services";
+import AppDevelopment from "./pages/AppDevelopment";
+import UIUXDesign from "./pages/UIUXDesign";
+import WebDevelopment from "./pages/WebDevelopment";
 
 // Scroll to top on route change, handle hash scrolling
 function ScrollToTop() {
@@ -31,6 +35,10 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/services/web" element={<AppDevelopment />} />
+        <Route path="/services/ui-ux" element={<UIUXDesign />} />
+        <Route path="/services/website" element={<WebDevelopment />} />
         <Route path="/about" element={<About />} />
       </Routes>
     </Router>

@@ -14,7 +14,7 @@ const navLinks = [
         children: [
           { label: "App Development Service", href: "/services/web" },
           { label: "UI/UX Design Service", href: "/services/ui-ux" },
-          { label: "Website Development Service", href: "/services/ui-ux" },
+          { label: "Website Development Service", href: "/services/website" },
         ],
       },
       {
@@ -78,6 +78,8 @@ const Navbar = () => {
 
   const isActive = (href) => {
     if (href === "/about") return location.pathname === "/about";
+    if (href === "/services" || href === "/#services")
+      return location.pathname === "/services";
     if (href === "/") return location.pathname === "/" && !location.hash;
     return false;
   };
