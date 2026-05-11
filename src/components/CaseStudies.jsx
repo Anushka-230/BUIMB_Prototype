@@ -1,26 +1,23 @@
 import { caseStudies } from "../data/services";
+import SectionHeading from "./ui/SectionHeading";
 
 const CaseStudies = () => {
   return (
     <section id="case-studies" className="py-16 md:py-24 bg-surface">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-dark mb-4">
-            Success Stories
-          </h2>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            Real results from real businesses. See how we&apos;ve helped
-            companies like yours achieve exponential growth.
-          </p>
-        </div>
+        <SectionHeading
+          badge="Results"
+          title="Real results from"
+          highlight="real businesses."
+          description="See how we've helped companies like yours achieve exponential growth."
+        />
 
         {/* Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {caseStudies.map((study, i) => (
             <div
               key={i}
-              className="group bg-white rounded-2xl border border-gray-100 p-8 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300"
+              className="group bg-white rounded-3xl border border-gray-100 p-8 md:p-10 hover:shadow-premium hover:-translate-y-2 transition-all duration-500"
             >
               {/* Category Badge */}
               <span className="text-sm font-semibold text-brand-red">

@@ -58,8 +58,11 @@ const socialIcons = [
 
 const Footer = () => {
   return (
-    <footer className="bg-brand-navy pt-16 md:pt-20 pb-8">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+    <footer className="bg-brand-dark relative overflow-hidden pt-16 md:pt-20 pb-8 border-t border-white/5">
+      {/* Ambient Glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-red/5 rounded-full blur-[100px] pointer-events-none" />
+      
+      <div className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-20 z-10">
         <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-10 mb-16">
           {/* Brand */}
           <div className="lg:col-span-2">
@@ -80,7 +83,7 @@ const Footer = () => {
                   key={icon.label}
                   href="#"
                   aria-label={icon.label}
-                  className="group w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-brand-red hover:scale-110 transition-all duration-300"
+                  className="group w-10 h-10 glass-dark rounded-xl flex items-center justify-center hover:bg-brand-red hover:border-brand-red hover:-translate-y-1 hover:shadow-red-glow transition-all duration-300"
                 >
                   <svg
                     className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors"

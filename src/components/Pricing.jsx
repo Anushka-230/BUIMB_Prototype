@@ -1,19 +1,16 @@
 import { pricingPlans } from "../data/pricing";
+import SectionHeading from "./ui/SectionHeading";
 
 const Pricing = () => {
   return (
     <section id="pricing" className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-dark mb-4">
-            Transparent Pricing
-          </h2>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            Choose a plan that fits your budget and growth stage. No hidden
-            fees, cancel anytime.
-          </p>
-        </div>
+        <SectionHeading
+          badge="Pricing"
+          title="Transparent"
+          highlight="Pricing"
+          description="Choose a plan that fits your budget and growth stage. No hidden fees, cancel anytime."
+        />
 
         {/* Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
@@ -105,10 +102,10 @@ const Pricing = () => {
 
               {/* CTA */}
               <button
-                className={`w-full py-4 rounded-xl font-semibold text-base transition-all duration-300 hover:scale-[1.02] hover:shadow-lg ${
+                className={`w-full py-4 rounded-xl font-bold text-[15px] btn-premium ${
                   plan.highlighted
-                    ? "bg-white text-brand-red hover:shadow-white/25"
-                    : "bg-brand-red text-white hover:bg-brand-red-dark hover:shadow-red-500/25"
+                    ? "bg-white text-brand-red shadow-lg"
+                    : "bg-brand-red text-white hover:bg-brand-red-dark shadow-md"
                 }`}
               >
                 {plan.cta}

@@ -1,3 +1,5 @@
+import SectionHeading from "./ui/SectionHeading";
+
 const features = [
   {
     icon: (
@@ -55,13 +57,13 @@ const WhyUs = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Left Side */}
           <div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-dark mb-4">
-              Why Choose BUIMB Digital?
-            </h2>
-            <p className="text-lg text-gray-500 mb-12">
-              We don&apos;t just run campaigns—we build growth engines that
-              scale with your business.
-            </p>
+            <SectionHeading
+              align="left"
+              badge="Why Us"
+              title="Why Choose"
+              highlight="BUIMB Digital?"
+              description="We don't just run campaigns—we build growth engines that scale with your business."
+            />
 
             <div className="space-y-8">
               {features.map((f, i) => (
@@ -88,7 +90,7 @@ const WhyUs = () => {
               {processSteps.map((step, i) => (
                 <div
                   key={i}
-                  className="group flex items-center gap-4 bg-white rounded-2xl px-6 py-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                  className="group flex items-center gap-4 bg-white rounded-2xl px-6 py-5 shadow-sm border border-gray-100 hover:shadow-premium hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="shrink-0 w-10 h-10 bg-brand-red rounded-full flex items-center justify-center">
                     <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>

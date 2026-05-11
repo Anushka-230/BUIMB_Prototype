@@ -88,14 +88,14 @@ const Hero = () => {
               <div className="flex flex-wrap gap-4 mb-12">
                 <a
                   href="#contact"
-                  className="group inline-flex items-center gap-2 px-8 py-4 bg-brand-red text-white font-semibold rounded-xl hover:bg-brand-red-dark hover:scale-105 hover:shadow-xl hover:shadow-red-500/25 transition-all duration-300"
+                  className="group inline-flex items-center gap-2 px-8 py-4 bg-brand-red text-white text-[15px] font-bold rounded-xl btn-premium hover:bg-brand-red-dark"
                 >
                   Get Free Audit
-                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                 </a>
                 <a
                   href="#case-studies"
-                  className="inline-flex items-center px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-xl hover:bg-white/10 hover:border-white/60 hover:scale-105 transition-all duration-300"
+                  className="inline-flex items-center px-8 py-4 bg-white/5 backdrop-blur-sm border-2 border-white/20 text-white text-[15px] font-bold rounded-xl hover:bg-white/10 hover:border-white/40 transition-all duration-300"
                 >
                   View Case Studies
                 </a>
@@ -119,7 +119,7 @@ const Hero = () => {
 
             {/* Right — Metrics Card */}
             <div className="animate-fade-in-up delay-200">
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl shadow-2xl shadow-black/20 border border-white/15 p-8">
+              <div className="glass-dark rounded-3xl p-8 md:p-10">
                 <h3 className="text-xl font-bold text-white mb-6">
                   Performance Metrics
                 </h3>

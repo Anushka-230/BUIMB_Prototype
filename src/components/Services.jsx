@@ -1,4 +1,5 @@
 import { serviceCategories } from "../data/services";
+import SectionHeading from "./ui/SectionHeading";
 
 const iconMap = {
   search: (
@@ -49,16 +50,12 @@ const Services = () => {
   return (
     <section id="services" className="py-16 md:py-24 bg-surface">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-dark mb-4">
-            Our Services
-          </h2>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            Comprehensive digital marketing solutions designed to drive growth
-            at every stage
-          </p>
-        </div>
+        <SectionHeading
+          badge="Our Services"
+          title="Comprehensive digital marketing solutions designed to drive"
+          highlight="growth"
+          description="We provide end-to-end digital marketing services tailored to scale your brand and maximize your ROI."
+        />
 
         {/* Categories */}
         {serviceCategories.map((cat, catIdx) => (
@@ -76,7 +73,7 @@ const Services = () => {
               {cat.services.map((service) => (
                 <div
                   key={service.title}
-                  className="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-xl hover:shadow-black/8 hover:-translate-y-1.5 transition-all duration-300"
+                  className="group bg-white rounded-3xl border border-gray-100 overflow-hidden hover:shadow-premium hover:-translate-y-2 transition-all duration-500"
                 >
                   {/* Image Banner */}
                   <div className="relative h-44 overflow-hidden">
